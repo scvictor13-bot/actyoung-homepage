@@ -79,6 +79,13 @@ const SITE={
   phone:'0504-0551-4345',
   address:['경기도 안양시 동안구 경수대로 563 (호계동)','현대제우스타워 208호'],
   hours:'월~금 13:00 ~ 20:00',
+  /* 사업자 정보: 맨 아래에 나와요 (사업자등록증 기준) */
+  biz:{
+    name:'액트영영어교습소',
+    owner:'길진화',
+    regNo:'690-99-01219',
+    address:'경기도 안양시 동안구 경수대로 563, 2층 208호(호계동, 현대제우스타워)'
+  },
   amenities:'무료 주차 · 승강기 · 내부 화장실 · 간편결제',
   mapUrl:'https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EA%B2%BD%EC%88%98%EB%8C%80%EB%A1%9C%20563',
   talkUrl:'https://talk.naver.com/ct/w4vrmq',
@@ -352,6 +359,8 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 footer .fnav{display:flex;gap:16px;flex-wrap:wrap}
 footer .fnav a{text-decoration:none;font:17px Jua,sans-serif}
 footer b{font:22px Jua,sans-serif;font-weight:400}
+footer .biz{flex:1 1 100%;margin:16px 0 0;padding-top:14px;border-top:1px dashed rgba(59,36,22,.35);font-size:13px;line-height:1.7;color:#5a4030}
+footer .biz span{display:inline-block;margin-right:14px}
 /* responsive */
 @media(max-width:1000px){.blogs,.progs,.awards{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before{display:none}.prog{flex-direction:row}.prog .pic{height:auto;width:130px;flex:none;border-bottom:0;border-right:3px solid #3b2416}}
 @media(max-width:900px){.hero .wrap,.vgrid,.core,.price,.rl{grid-template-columns:minmax(0,1fr)}.window{max-width:560px;width:100%;justify-self:center}}
@@ -539,7 +548,7 @@ footer b{font:22px Jua,sans-serif;font-weight:400}
   </div>
 </section>
 
-<footer><div class="wrap"><div><b>액트영 ACT ENGLISH</b><br><span>영어로 아이를 웃게 합니다 · 안양 호계동 · 홈페이지 초안 2026</span></div><nav class="fnav" id="fnav"></nav></div></footer>
+<footer><div class="wrap"><div><b>액트영 ACT ENGLISH</b><br><span>영어로 아이를 웃게 합니다 · 안양 호계동 · 홈페이지 초안 2026</span></div><nav class="fnav" id="fnav"></nav></div><div class="wrap"><p class="biz" id="biz"></p></div></footer>
 
 <script>
 /* 화면 그리기: 아래 코드는 위 SITE 의 내용을 페이지에 채워 넣어요. 내용만 바꿀 때는 고칠 필요가 없어요. */
@@ -609,6 +618,8 @@ $('addr').innerHTML=S.address.map(esc).join('<br>');
 const tel=S.phone.replace(/\D/g,'');
 $('info').innerHTML=`<li><b>운영</b><span>${esc(S.hours)}</span></li><li><b>전화</b><span><a href="tel:${tel}">${esc(S.phone)}</a></span></li><li><b>편의</b><span>${esc(S.amenities)}</span></li>`;
 $('mapBtn').href=S.mapUrl;
+const B=S.biz;
+$('biz').innerHTML=[['상호',B.name],['대표자',B.owner],['사업자등록번호',B.regNo],['주소',B.address],['전화',S.phone]].map(([k,v])=>`<span>${k} ${esc(v)}</span>`).join('');
 document.querySelectorAll('.js-talk').forEach(a=>a.href=S.talkUrl);
 document.querySelectorAll('.js-phone').forEach(e=>e.textContent=S.phone);
 $('talkText').textContent=S.talkUrl.replace(/^https?:\/\//,'');
