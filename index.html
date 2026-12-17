@@ -153,36 +153,39 @@ const SITE={
     {a:'5·6세',n:'액트영 5·6세 파닉스반',w:'85,000',d:'주 1회 수업 + 매월 1회 CRAFT + 온라인 학습 프로그램',c:'#ffd0c2'},
     {a:'7~10세',n:'액트영 파닉스 7~10세반',w:'165,000',d:'주 2회 수업 + 월 1회 CRAFT + 온라인 학습 프로그램',c:'#bfe9fb'}
   ],
-  /* 6단계 커리큘럼: 카드 사진은 images/curriculum/ (크게 보기용 1080px)와 images/curriculum/thumb/ (목록용 720px)에 있어요.
-     카드를 바꿀 때는 두 폴더에 같은 이름으로 넣고, 아래 levels 글도 같이 고쳐 주세요.
-     levels 글은 '단계별 교재 글로 보기'와 카드 사진 설명(검색·화면 읽기용)에 함께 쓰여요. */
+  /* 커리큘럼: 레벨 카드는 아래 글(levels, cards)로 그려져요. 교재 안내 사진만 images/curriculum/guide/ 에 있어요. */
   curriculum:{
-    sub:'파닉스에서 원서 리딩까지, 아이 속도에 맞춰 6단계로 차근차근 올라가요.',
-    common:'모든 단계 공통: 매 수업 리딩 영상, 수업 사진 피드백, 액트 리딩(리딩로그) 연계',
+    sub:'파닉스에서 챕터 리딩·초등 영문법까지, 아이 속도에 맞춰 7단계로 차근차근 올라가요.',
+    start:'5·6세는 Phonics Monster, 7~10세는 Jungle Phonics로 시작해요.',
+    common:'모든 단계 공통: 매월 ACT ENGLISH DAY, 리딩로그 피드백, 매 수업 리딩 영상과 수업 사진 피드백',
+    /* 단계마다 [영역, 교재, 짧은 설명]. 설명이 없으면 '' 로 두세요 */
     levels:[
-      {n:1,t:'파닉스의 첫걸음',items:[['파닉스','파닉스몬스터 1 (3rd)','워크북 포함'],['리더스 · 원서','스콜라스틱 사이트워드 리더스 25권','파닉스몬스터 Unit 5~6쯤 시작'],['듣기 · 단어 · 활동','액트 리딩 시작','사이트워드 리더스와 함께 안내']]},
-      {n:2,t:'읽는 재미가 붙어요',items:[['파닉스','파닉스몬스터 2','워크북 포함'],['리더스 · 원서','사이트워드 리더스 남은 권','완료 후 엘리펀트 앤 피기로'],['이지링크','이지링크 스타터 2','스타터 1은 건너뛰고 시작'],['듣기 · 단어 · 활동','도서관 프로그램 시작','원하는 책을 읽고 리딩로그 작성']]},
-      {n:3,t:'문장으로 읽고 써요',items:[['파닉스','파닉스몬스터 3','워크북 포함'],['리더스 · 원서','엘리펀트 앤 피기 25권','월 1권, 최소 3주에 1권'],['이지링크','이지링크 스타터 3','중간에 이지링크 1 가능'],['라이팅','라이팅몬스터 1','기초 문법과 장문 읽기']]},
-      {n:4,t:'읽기가 단단해져요',items:[['파닉스','파닉스몬스터 4','워크북 포함'],['리더스 · 원서','엘리펀트 앤 피기','계속 이어서 읽어요'],['이지링크','이지링크 1','속도가 빠르면 이지링크 2도'],['라이팅','라이팅몬스터 1 → 2','파닉스몬스터 4 중간쯤 2로']]},
-      {n:5,t:'본격 리딩으로 넘어가요',items:[['파닉스','파닉스몬스터 ASAP (3rd)','파닉스몬스터 4 다음 단계'],['리더스 · 원서','브릭스 리딩 60-1','본격 리딩 시작, 엘리펀트 앤 피기도 계속'],['라이팅','라이팅몬스터 3','이어서 진행'],['듣기 · 단어 · 활동','리스닝멘터 조이 1','듣기 평가 연계']]},
-      {n:6,t:'원서를 스스로 읽어요',items:[['리더스 · 원서','브릭스 리딩 60-2 · 원서 읽기','60-1에 이어서, 원서는 스스로 계속 연습'],['라이팅','라이팅몬스터 3','계속 연계'],['듣기 · 단어 · 활동','alist 초등단어','기초 단어']]}
+      {n:1,t:'파닉스 기초 & 사이트워드',items:[['파닉스','Phonics Monster (5·6세) · Jungle Phonics (7~10세)','단자음'],['사이트워드','Scholastic Sight Word Readers','필수 기초 문장 노출, 1~2단계에 25권 마무리']]},
+      {n:2,t:'단모음 & 원서 읽기 시작',items:[['파닉스','Phonics Monster · Jungle Phonics','단모음'],['리딩','Easy Link Starter 2',''],['원서','코꿀이 (An Elephant & Piggie)','사이트워드 리더스를 마치고 이어서'],['리딩로그','ACT READING 시작','리딩로그 작성과 원서 피드백']]},
+      {n:3,t:'장모음 & 기초 작문 도입',items:[['파닉스','Phonics Monster · Jungle Phonics','장모음'],['리딩','Easy Link Starter 2 → 3',''],['라이팅','Writing Monster 1','문장 확장과 기초 영작문 시작'],['원서 · 리딩로그','코꿀이 & ACT READING','']]},
+      {n:4,t:'이중자음·이중모음 완성',items:[['파닉스','Phonics Monster · Jungle Phonics','이중자음·이중모음, 파닉스 규칙 마무리'],['리딩','Easy Link Starter 3 → Easy Link 1·2',''],['라이팅','Writing Monster 1 → 2',''],['원서 · 리딩로그','코꿀이 & ACT READING','']]},
+      {n:5,t:'파닉스 총정리 & 리딩 도약',items:[['파닉스','Fast Phonics 또는 Phonics Monster ASAP','파닉스 총정리'],['리딩','Easy Link 2 → Bricks Reading 60-1',''],['라이팅','Writing Monster 2',''],['원서 · 리딩로그','코꿀이 & ACT READING','']]},
+      {n:6,t:'듣기·어휘 확장 & 리딩 심화',items:[['리딩','Bricks Reading 60-1 → 60-2',''],['라이팅','Writing Monster 3',''],['듣기 · 어휘','Listening Mentor Joy 1 · A*List 기초단어','듣기 감각 확장'],['원서 · 리딩로그','코꿀이 & ACT READING','']]},
+      {n:7,t:'초등 영문법 & 챕터 리딩 완성',items:[['리딩','Bricks Reading 60-2 → 80-1',''],['라이팅 · 문법','Writing Monster 3 · 문법이 쓰기다 Starter','문장 구조와 기초 영문법'],['듣기 · 어휘','Listening Mentor Joy 1 · A*List 기본단어','어휘 체계화'],['리딩로그','ACT READING','']]}
     ],
-    next:'LEVEL 6을 마치면 스스로 읽는 힘을 바탕으로 영어 유치원이나 상위 학원 수업으로 이어갈 수 있어요. 우리 아이가 지금 몇 단계인지는 상담 후 1:1 무료 체험으로 확인해 보세요.',
-    /* 카드 순서대로. 왼쪽 계단에 tab(번호 칸), s(대표 교재 한 줄), c(색)가 나와요. lv 가 있으면 사진 설명을 levels 에서 만들어요 */
+    next:'LEVEL 7을 마치면 스스로 읽는 힘과 초등 영문법 기초를 바탕으로 영어 유치원이나 상위 학원 수업으로 이어갈 수 있어요. 우리 아이가 지금 몇 단계인지는 상담 후 1:1 무료 체험으로 확인해 보세요.',
+    /* 카드 순서대로. 왼쪽 계단에 tab(스티커), s(대표 교재 한 줄), c(색)가 나와요. 카드 글은 lv 면 levels 에서, 아니면 k(all 한눈에, grad 졸업)로 만들어요 */
     cards:[
-      {f:'card-0',tab:'한눈에',n:'한눈에',t:'커리큘럼 한눈에',s:'반 · 수강료 · 레벨 로드맵',c:'#3b2416',alt:'액트영 커리큘럼 한눈에 보기. 5~10세 유치부·초등 1~3학년. 5·6세 파닉스반 주 1회 월 85,000원, 7~10세 파닉스반 주 2회 월 165,000원. 6단계 레벨 로드맵: 1 파닉스몬스터 1, 2 파닉스몬스터 2, 3 파닉스몬스터 3, 4 파닉스몬스터 4, 5 파닉스몬스터 ASAP, 6 브릭스 리딩 60-2. 매달 액트영데이, 방학마다 원서 100권 도전. 수업 시간 월~금 2:10부터 7:00까지, 50분 수업 10분 휴식.'},
-      {f:'card-1',tab:'LEVEL 1',lv:1,s:'파닉스몬스터 1 · 사이트워드 리더스',c:'#ff7a59'},
-      {f:'card-2',tab:'LEVEL 2',lv:2,s:'파닉스몬스터 2 · 이지링크 스타터 2',c:'#f0a800'},
-      {f:'card-3',tab:'LEVEL 3',lv:3,s:'엘리펀트 앤 피기 · 라이팅몬스터 1',c:'#7fb51c'},
-      {f:'card-4',tab:'LEVEL 4',lv:4,s:'파닉스몬스터 4 · 이지링크 1',c:'#0aa0e0'},
-      {f:'card-5',tab:'LEVEL 5',lv:5,s:'파닉스몬스터 ASAP · 브릭스 리딩 60-1',c:'#9b7be0'},
-      {f:'card-6',tab:'LEVEL 6',lv:6,s:'브릭스 리딩 60-2 · 원서 읽기',c:'#e0558a'},
-      {f:'card-7',tab:'졸업',n:'졸업',t:'졸업, 그다음으로',s:'스스로 읽는 힘으로 다음 단계',c:'#3b2416',alt:'졸업, 그다음으로. LEVEL 6 완성: 브릭스 리딩 60-2와 원서 읽기까지. 스스로 읽는 힘: 원서는 스스로 계속 연습하고 라이팅몬스터 3과 alist 초등단어로 쓰기와 단어 기초를 다져요. 영어 유치원·상위 학원으로 이어갈 수 있어요. 우리 아이는 지금 몇 단계일까요? 상담 후 1:1 무료 체험으로 확인해 보세요.'}
+      {k:'all',tab:'한눈에',n:'한눈에',t:'커리큘럼 한눈에',s:'반 · 수강료 · 7단계 로드맵',c:'#3b2416'},
+      {lv:1,s:'Phonics Monster · Jungle Phonics · 사이트워드',c:'#ff7a59'},
+      {lv:2,s:'Easy Link Starter 2 · 코꿀이 · ACT READING',c:'#f0a800'},
+      {lv:3,s:'Easy Link Starter 3 · Writing Monster 1',c:'#7fb51c'},
+      {lv:4,s:'Easy Link 1·2 · Writing Monster 2',c:'#16b39a'},
+      {lv:5,s:'Fast Phonics · Bricks Reading 60-1',c:'#0aa0e0'},
+      {lv:6,s:'Bricks Reading 60-2 · Listening Mentor Joy 1',c:'#9b7be0'},
+      {lv:7,s:'Bricks Reading 80-1 · 문법이 쓰기다',c:'#e0558a'},
+      {k:'grad',tab:'졸업',n:'졸업',t:'졸업, 그다음으로',s:'스스로 읽는 힘으로 다음 단계',c:'#3b2416',
+       boxes:[['LEVEL 7 완성','Bricks Reading 80-1과 문법이 쓰기다 Starter까지, 파닉스에서 챕터 리딩과 초등 영문법으로 올라온 단계예요.'],['스스로 읽는 힘','Listening Mentor Joy 1과 A*List로 듣기와 어휘를 넓히고, 리딩로그로 원서 읽기를 이어가요.'],['영어 유치원 · 상위 학원으로','액트영에서 쌓은 읽기·듣기·문법 기초를 갖고 다음 수업으로 이어갈 수 있어요.']]}
     ],
     /* 교재 안내 이미지: images/curriculum/guide/ 에 크게 보기용(이름.webp)과 목록용(이름-s.webp)이 있어요.
        at:'top' 은 계단 위(맨 앞), at:'end' 는 계단 아래(맨 뒤). wide:true 는 가로로 긴 표 */
     guides:[
-      {f:'guide-1-4',at:'top',w:864,h:1152,t:'단계별 핵심 교재 안내 (1~4단계)',alt:'단계별 핵심 교재 안내 1~4단계. 1단계 파닉스 기초와 사이트워드: 5·6세 Phonics Monster, 7~10세 Jungle Phonics, Scholastic Sight Word Readers. 2단계 단모음과 원서 읽기 시작: 코끼리(Elephant & Piggie), Easy Link Starter 2, ACT READING. 3단계 장모음과 기초 작문: Easy Link Starter 2→3, Writing Monster 1. 4단계 이중자음·이중모음 완성: Easy Link Starter 3 → Easy Link 1·2, Writing Monster 1→2.'},
+      {f:'guide-1-4',at:'top',w:864,h:1152,t:'단계별 핵심 교재 안내 (1~4단계)',alt:'단계별 핵심 교재 안내 1~4단계. 1단계 파닉스 기초와 사이트워드: 5·6세 Phonics Monster, 7~10세 Jungle Phonics, Scholastic Sight Word Readers. 2단계 단모음과 원서 읽기 시작: 코꿀이(Elephant & Piggie), Easy Link Starter 2, ACT READING. 3단계 장모음과 기초 작문: Easy Link Starter 2→3, Writing Monster 1. 4단계 이중자음·이중모음 완성: Easy Link Starter 3 → Easy Link 1·2, Writing Monster 1→2.'},
       {f:'guide-5-7',at:'top',w:864,h:1152,t:'단계별 핵심 교재 안내 (5~7단계)',alt:'단계별 핵심 교재 안내 5~7단계. 5단계 파닉스 총정리와 리딩 도약: Fast Phonics 또는 Phonics Monster ASAP, Easy Link 2, Bricks Reading 60-1, Writing Monster 2. 6단계 듣기·어휘 확장과 리딩 심화: Bricks Reading 60-1→60-2, Writing Monster 3, Listening Mentor Joy 1, A*List 기초단어. 7단계 초등 영문법과 챕터 리딩 완성: Bricks Reading 60-2→80-1, Writing Monster 3, Listening Mentor Joy 1, A*List 기본단어, 문법이 쓰기다 Starter.'},
       {f:'roadmap-7',at:'end',w:2560,h:1520,wide:true,t:'ACT ENGLISH LEVEL GUIDE · 7단계 통합 커리큘럼 로드맵',alt:'7단계 통합 커리큘럼 로드맵 표. 5~6세 Phonics Monster, 7~10세 Jungle Phonics로 시작. 파닉스 1~4단계, Fast Phonics 또는 Phonics Monster ASAP 5단계, Sight Word Readers 1~2단계, Elephant & Piggie 2~6단계, ACT READING 2~7단계, Easy Link 2~5단계, Bricks Reading 5~7단계, Listening Mentor Joy 6~7단계, Writing Monster 3~7단계, A*List 6~7단계, 문법이 쓰기다 Starter 7단계, ACT ENGLISH DAY와 리딩로그 피드백 1~7단계.'}
     ]
@@ -492,9 +495,50 @@ footer .biz span{display:inline-block;margin-right:14px}
 .cu-step.ends{border-style:dashed;padding-block:8px}
 .cu-step.ends .no{width:38px;height:38px;font-size:14px;background:#3b2416;color:#ffe500;text-shadow:none}
 .cu-show{position:relative;max-width:460px;width:100%;justify-self:center}
-.cu-card{display:block;width:100%;aspect-ratio:4/5;padding:0;border:3px solid #3b2416;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 8px 0 var(--shadow);cursor:zoom-in;transform:rotate(1.5deg)}
-.cu-card img{width:100%;height:100%;display:block;object-fit:cover;transition:opacity .2s}
-.cu-card img.fade{opacity:0}
+.cu-card{display:block;width:100%;padding:0;border:3px solid #3b2416;border-radius:26px;overflow:hidden;background:#fffaea;box-shadow:0 8px 0 var(--shadow);cursor:zoom-in;transform:rotate(1.5deg);text-align:left;font:inherit;color:#3b2416;container-type:inline-size}
+.cu-in{display:block;transition:opacity .2s}
+.cu-in.fade{opacity:0}
+/* 커리큘럼 카드(글자): 노란 머리 + 크림 몸통. 글자 크기는 카드 폭에 맞춰 커지고 줄어요 */
+.cc{display:flex;flex-direction:column;min-height:125cqw;background:#fffaea;color:#3b2416;font-size:15px;font-size:3.4cqw;line-height:1.35}
+.cc span,.cc b,.cc small,.cc i{display:block}
+.cc .hd{background:#ffd800;padding:5cqw 5.5cqw 4.5cqw;display:flex;gap:4cqw;align-items:center}
+.cc .kk{font-weight:700;font-size:3.2cqw;margin-bottom:1cqw}
+.cc .h{font:9cqw/1.05 Jua,sans-serif}
+.cc .tt{font-size:4.2cqw;margin-top:1.2cqw;font-weight:500}
+.cc .lvb{flex:none;width:20cqw;height:20cqw;border-radius:50%;background:#3b2416;color:#ffd800;display:grid;place-items:center;text-align:center;font:9cqw/1 Jua,sans-serif;padding-top:1cqw}
+.cc .lvb small{display:block;font:700 3cqw/1 'Noto Sans KR',sans-serif;color:#fff;margin-bottom:-2cqw}
+.cc .bd{flex:1;display:flex;flex-direction:column;gap:2.4cqw;padding:4cqw 5cqw 5cqw}
+.cc .dots{display:flex;gap:1.4cqw;align-items:center}
+.cc .dots i{width:6cqw;height:6cqw;border-radius:50%;background:#efe0c2;color:#8b7356;display:grid;place-items:center;font:normal 700 3cqw/1 'Noto Sans KR',sans-serif}
+.cc .dots i.on{background:#3b2416;color:#ffd800}
+.cc .dots em{margin-left:auto;font-style:normal;font-size:2.9cqw;color:#7a6250}
+.cc .r{background:var(--b);border-radius:3.6cqw;padding:2.6cqw 4cqw}
+.cc .r small{font-weight:700;font-size:2.9cqw;color:var(--k)}
+.cc .r b{font-size:4.3cqw;line-height:1.25;margin-top:.4cqw}
+.cc .r i{font-style:normal;font-size:3cqw;color:#6e5646;margin-top:.6cqw}
+.cc .cm{margin-top:auto;background:#3b2416;color:#fff;border-radius:2.6cqw;padding:2cqw 3.4cqw;font-size:2.9cqw;font-weight:700;text-align:center}
+.cc .chips{display:flex;gap:1.6cqw;flex-wrap:wrap}
+.cc .chips i{font-style:normal;font-weight:700;font-size:3.1cqw;border:.5cqw solid #3b2416;border-radius:99px;padding:.5cqw 2.6cqw;background:#fff}
+.cc .fees{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw}
+.cc .fee{border-radius:3cqw;overflow:hidden;background:#fff;border:.4cqw solid #ead9b8}
+.cc .fee small{background:var(--b);color:#fff;font-weight:700;font-size:3.3cqw;padding:1.4cqw 3cqw}
+.cc .fee b{font-size:3.9cqw;padding:1.4cqw 3cqw 0}
+.cc .fee i{font-style:normal;font-size:2.5cqw;color:#6e5646;padding:.4cqw 3cqw 1.6cqw}
+.cc .sub{font:5cqw Jua,sans-serif;margin-top:.6cqw}
+.cc .list{display:grid;gap:1.2cqw}
+.cc .li{display:flex;align-items:center;gap:2.4cqw;background:#fff;border:.4cqw solid #ead9b8;border-radius:2.6cqw;padding:1.1cqw 2.6cqw}
+.cc .li .no{flex:none;width:5.4cqw;height:5.4cqw;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:3.4cqw/1 Jua,sans-serif}
+.cc .li b{font-size:3.4cqw;white-space:nowrap}
+.cc .li i{font-style:normal;font-size:2.7cqw;line-height:1.25;color:#6e5646;margin-left:auto;text-align:right;min-width:0}
+.cc .tm{background:#e3f2dc;border-radius:3cqw;padding:2.2cqw 3.6cqw;font-size:3cqw}
+.cc .tm b{font-size:3.5cqw}
+.cc .gb{background:var(--b);border-radius:3.6cqw;padding:3.4cqw 4.4cqw}
+.cc .gb b{font:5.4cqw/1.2 Jua,sans-serif}
+.cc .gb i{font-style:normal;font-size:3.4cqw;color:#5a4330;margin-top:1cqw}
+.cc .ar{text-align:center;color:#c9a227;font-size:3.6cqw;line-height:1}
+.cc .cta{margin-top:auto;background:#ffd800;border-radius:3.6cqw;padding:3.4cqw;text-align:center}
+.cc .cta b{font:5cqw Jua,sans-serif}
+.cc .cta i{font-style:normal;font-size:3.1cqw}
 .cu-show .cb{position:absolute;top:50%;margin-top:-24px}
 .cu-show .prev{left:-22px}.cu-show .next{right:-22px}
 .cu-show .note{text-align:center;margin-top:16px}
@@ -521,6 +565,8 @@ footer .biz span{display:inline-block;margin-right:14px}
 .cu-com,.cu-next{font-size:15px;color:var(--soft);margin-bottom:12px}
 .cu-com{font-weight:700;color:var(--ink)}
 .cu-lb img{border-color:#ffd900;max-height:calc(100dvh - 140px)}
+.cu-lbc{width:min(560px,calc((100dvh - 150px)*.8),86vw);border:3px solid #ffd900;border-radius:20px;overflow:hidden;container-type:inline-size}
+.cu-lbc[hidden]{display:none}
 .cu-lb figcaption a{color:#ffe58a;font-size:14px;margin-left:8px}
 .cb:focus-visible,.cu-step:focus-visible,.cu-card:focus-visible,.cu-gl button:focus-visible,.cu-text summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 @media(max-width:1000px){.cu-lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -537,7 +583,7 @@ footer .biz span{display:inline-block;margin-right:14px}
   .cu-card{transform:none}
 }
 @media(max-width:600px){.cu-lv{grid-template-columns:minmax(0,1fr)}.cu-gl{gap:10px}.cu-gl button{border-radius:14px;border-width:2px}.cu-gl figcaption{font-size:15px}}
-[data-motion=off] .cu-step,[data-motion=off] .cu-card img,[data-motion=off] .cu-gl button{transition:none}
+[data-motion=off] .cu-step,[data-motion=off] .cu-in,[data-motion=off] .cu-gl button{transition:none}
 @media(prefers-reduced-motion:reduce){.cu-step,.cu-card img,.cu-gl button{transition:none}}
 
 /* responsive */
@@ -710,7 +756,7 @@ footer .biz span{display:inline-block;margin-right:14px}
       <ol class="cu-path" id="cuPath" aria-label="레벨 고르기"></ol>
       <div class="cu-show">
         <span class="cu-stk" id="cuStk" aria-hidden="true"></span>
-        <button type="button" class="cu-card" id="cuCard"><img id="cuImg" alt="" width="720" height="900" decoding="async"></button>
+        <button type="button" class="cu-card" id="cuCard"><span class="cu-in" id="cuIn"></span></button>
         <button type="button" class="cb prev" id="cuPrev" aria-label="이전 카드">‹</button>
         <button type="button" class="cb next" id="cuNext" aria-label="다음 카드">›</button>
         <p class="note">카드를 누르면 크게 볼 수 있어요.</p>
@@ -721,11 +767,10 @@ footer .biz span{display:inline-block;margin-right:14px}
   </div>
 </section>
 <dialog class="lb cu-lb" id="cuLb" aria-label="커리큘럼 크게 보기">
-  <figure><img id="cuLbImg" alt=""><figcaption><small id="cuLbN"></small><a id="cuLbOpen" target="_blank" rel="noopener" hidden>원본 새 창으로 열기</a></figcaption></figure>
+  <figure><img id="cuLbImg" alt=""><div class="cu-lbc" id="cuLbCard" hidden></div><figcaption><small id="cuLbN"></small><a id="cuLbOpen" target="_blank" rel="noopener" hidden>원본 새 창으로 열기</a></figcaption></figure>
   <button type="button" class="lx" id="cuLbX" aria-label="닫기">×</button>
   <button type="button" class="nb prev" id="cuLbP" aria-label="이전">‹</button>
   <button type="button" class="nb next" id="cuLbN2" aria-label="다음">›</button>
-</dialog>
 </dialog>
 
 <section class="band news" id="news">
@@ -886,21 +931,40 @@ if(document.documentElement.dataset.motion!=='off'){
 const C=SITE.curriculum,$=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const calm=document.documentElement.dataset.motion==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
-const lvOf=n=>C.levels.find(l=>l.n===n);
+const lvOf=n=>C.levels.find(l=>l.n===n),L=C.levels.length;
+const tab=c=>c.lv?`LEVEL ${c.lv}`:c.tab;
 const title=c=>c.lv?`LEVEL ${c.lv} ${lvOf(c.lv).t}`:c.t;
-const alt=c=>{if(!c.lv)return c.alt;const l=lvOf(c.lv);return `LEVEL ${l.n} ${l.t}. `+l.items.map(i=>`${i[0]}: ${i[1]} (${i[2]})`).join('. ')+'.'};
 const cards=C.cards,G=C.guides,N=cards.length;
+const tint=['#dff3e6','#ffe3d8','#ebe3fb','#dcefff'],ink=['#1e8a4c','#d0532f','#7350c8','#1a7fb8'];
 $('cuSub').textContent=C.sub;
 
+/* 카드 한 장의 글(span 만 써서 버튼 안에도 넣을 수 있어요) */
+function cardHTML(c){
+  if(c.lv){const l=lvOf(c.lv);
+    return `<span class="cc"><span class="hd"><span class="lvb"><small>LEVEL</small>${l.n}</span><span><span class="kk">액트영 ${L}단계 커리큘럼</span><span class="h">LEVEL ${l.n}</span><span class="tt">${esc(l.t)}</span></span></span>
+<span class="bd"><span class="dots">${C.levels.map(x=>`<i class="${x.n===l.n?'on':''}">${x.n}</i>`).join('')}<em>아이 속도에 맞춰 넘어가요</em></span>
+${l.items.map((it,k)=>`<span class="r" style="--b:${tint[k%4]};--k:${ink[k%4]}"><small>${esc(it[0])}</small><b>${esc(it[1])}</b>${it[2]?`<i>${esc(it[2])}</i>`:''}</span>`).join('')}
+<span class="cm">${esc(C.common)}</span></span></span>`}
+  if(c.k==='all'){const P=SITE.prices||[],T=SITE.timetable;
+    return `<span class="cc"><span class="hd"><span><span class="kk">액트영 ACT ENGLISH</span><span class="h">액트영 커리큘럼</span><span class="tt">${esc(C.sub)}</span></span></span>
+<span class="bd"><span class="chips"><i>5~10세</i><i>유치부</i><i>초등 1~3학년</i></span>
+<span class="fees">${P.map((x,k)=>`<span class="fee" style="--b:${k?'#0aa0e0':'#ff7a59'}"><small>${esc(x.a)} 파닉스반</small><b>월 ${esc(x.w)}원</b><i>${esc(x.d)}</i></span>`).join('')}</span>
+<span class="sub">${L}단계 레벨 로드맵</span>
+<span class="list">${cards.filter(x=>x.lv).map(x=>`<span class="li" style="--c:${esc(x.c)}"><span class="no">${x.lv}</span><b>${esc(lvOf(x.lv).t)}</b><i>${esc(x.s)}</i></span>`).join('')}</span>
+<span class="tm"><b>${esc(C.start)}</b>${T?`수업 시간 ${esc(T.days[0])}~${esc(T.days[T.days.length-1])} ${esc(T.slots[0].split('~')[0].trim())}~${esc(T.slots[T.slots.length-1].split('~')[1].trim())}, 50분 수업하고 10분 쉬어요.`:''}</span></span></span>`}
+  return `<span class="cc"><span class="hd"><span><span class="kk">액트영 ACT ENGLISH</span><span class="h">${esc(c.t)}</span><span class="tt">LEVEL ${L}을 마치면 다음 단계로 자연스럽게 이어가요.</span></span></span>
+<span class="bd">${(c.boxes||[]).map((x,k)=>`${k?'<span class="ar" aria-hidden="true">▼</span>':''}<span class="gb" style="--b:${['#dff3e6','#fff1c4','#dcefff'][k%3]}"><b>${esc(x[0])}</b><i>${esc(x[1])}</i></span>`).join('')}
+<span class="cta"><b>우리 아이는 지금 몇 단계일까요?</b><i>상담 후 1:1 무료 체험으로 확인해 보세요.</i></span></span></span>`}
+
 /* 레벨 계단 */
-$('cuPath').innerHTML=cards.map((c,i)=>{const end=!c.lv,ind=end?(i?6:0):c.lv-1;
+$('cuPath').innerHTML=cards.map((c,i)=>{const end=!c.lv,ind=end?(i?L:0):c.lv-1;
   return `<li style="--i:${ind}"><button type="button" class="cu-step${end?' ends':''}" data-i="${i}" style="--c:${esc(c.c)}" aria-current="false"><span class="no">${esc(end?c.n:c.lv)}</span><span><b>${esc(end?c.t:lvOf(c.lv).t)}</b><small>${esc(c.s)}</small></span></button></li>`}).join('');
 let cur=0;
-function pick(i,fromPath){cur=(i+N)%N;const c=cards[cur],img=$('cuImg');
+function pick(i,fromPath){cur=(i+N)%N;const c=cards[cur],box=$('cuIn');
   $('cuPath').querySelectorAll('.cu-step').forEach((b,k)=>b.setAttribute('aria-current',k===cur));
-  $('cuStk').textContent=c.tab;$('cuCard').setAttribute('aria-label',`${title(c)} 크게 보기`);
-  const swap=()=>{img.src=`images/curriculum/thumb/${c.f}.webp`;img.alt=alt(c);img.classList.remove('fade')};
-  if(calm||!img.getAttribute('src'))swap();else{img.classList.add('fade');setTimeout(swap,160)}
+  $('cuStk').textContent=tab(c);$('cuCard').setAttribute('aria-label',`${title(c)} 크게 보기`);
+  const swap=()=>{box.innerHTML=cardHTML(c);box.classList.remove('fade')};
+  if(calm||!box.firstChild)swap();else{box.classList.add('fade');setTimeout(swap,160)}
   if(!fromPath){const li=$('cuPath').children[cur],p=$('cuPath');if(li&&p.scrollWidth>p.clientWidth)p.scrollTo({left:li.offsetLeft-p.clientWidth/2+li.clientWidth/2,behavior:calm?'auto':'smooth'})}}
 $('cuPath').addEventListener('click',e=>{const b=e.target.closest('.cu-step');if(b)pick(+b.dataset.i,true)});
 $('cuPrev').onclick=()=>pick(cur-1);$('cuNext').onclick=()=>pick(cur+1);
@@ -915,16 +979,18 @@ $('cuTop').innerHTML=top.map((g,i)=>fig(g,i)).join('');
 $('cuEnd').innerHTML=end.map((g,i)=>fig(g,top.length+N+i)).join('');
 
 /* 글로 보기 */
-$('cuText').innerHTML=C.levels.map(l=>`<section><h3>LEVEL ${l.n}<small>${esc(l.t)}</small></h3><ul>${l.items.map(i=>`<li><b>${esc(i[1])}</b> <span>${esc(i[0])} · ${esc(i[2])}</span></li>`).join('')}</ul></section>`).join('');
+$('cuText').innerHTML=C.levels.map(l=>`<section><h3>LEVEL ${l.n}<small>${esc(l.t)}</small></h3><ul>${l.items.map(i=>`<li><b>${esc(i[1])}</b> <span>${esc(i[0])}${i[2]?' · '+esc(i[2]):''}</span></li>`).join('')}</ul></section>`).join('');
 $('cuCom').textContent=C.common;$('cuNextTxt').textContent=C.next;
 
-/* 크게 보기: 교재 안내(앞) → 카드 8장 → 통합 로드맵(뒤) 순서로 넘겨 봐요 */
+/* 크게 보기: 교재 안내(앞) → 카드 → 통합 로드맵(뒤) 순서로 넘겨 봐요 */
 const lb=$('cuLb');let list=[],li=0;
 const gi=g=>({src:`images/curriculum/guide/${g.f}.webp`,alt:g.alt,t:g.t,wide:g.wide});
-const all=[...top.map(gi),...cards.map((c,i)=>({src:`images/curriculum/${c.f}.webp`,alt:alt(c),t:title(c),card:i})),...end.map(gi)];
-function show(i){li=(i+list.length)%list.length;const x=list[li];
-  $('cuLbImg').src=x.src;$('cuLbImg').alt=x.alt;$('cuLbN').textContent=`${x.t} · ${li+1} / ${list.length}`;
-  const o=$('cuLbOpen');o.hidden=!x.wide;o.href=x.src}
+const all=[...top.map(gi),...cards.map((c,i)=>({t:title(c),card:i})),...end.map(gi)];
+function show(i){li=(i+list.length)%list.length;const x=list[li],im=$('cuLbImg'),cd=$('cuLbCard'),isCard=x.card!==undefined;
+  im.hidden=isCard;cd.hidden=!isCard;
+  if(isCard){cd.innerHTML=cardHTML(cards[x.card]);im.removeAttribute('src');im.alt=''}else{im.src=x.src;im.alt=x.alt;cd.innerHTML=''}
+  $('cuLbN').textContent=`${x.t} · ${li+1} / ${list.length}`;
+  const o=$('cuLbOpen');o.hidden=!x.wide;if(x.wide)o.href=x.src}
 function openLb(arr,i){list=arr;show(i);if(lb.showModal){if(!lb.open)lb.showModal()}else lb.setAttribute('open','');$('cuLbX').focus()}
 function closeLb(){if(lb.close)lb.close();else lb.removeAttribute('open');const x=list[li];if(x&&x.card!==undefined)pick(x.card)}
 $('cuCard').addEventListener('click',()=>openLb(all,top.length+cur));
