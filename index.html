@@ -100,6 +100,7 @@ const SITE={
     {id:'space',label:'공간 둘러보기',short:'공간',footer:true},
     {id:'roadmap',label:'2026 로드맵',short:'로드맵',footer:true},
     {id:'programs',label:'프로그램',footer:true},
+    {id:'curriculum',label:'6단계 커리큘럼',short:'커리큘럼',footer:true},
     {id:'news',label:'소식',footer:true},
     {id:'visit',label:'시간표·오시는 길'},
     {id:'contact',label:'상담 문의',footer:true}
@@ -152,6 +153,29 @@ const SITE={
     {a:'5·6세',n:'액트영 5·6세 파닉스반',w:'85,000',d:'주 1회 수업 + 매월 1회 CRAFT + 온라인 학습 프로그램',c:'#ffd0c2'},
     {a:'7~10세',n:'액트영 파닉스 7~10세반',w:'165,000',d:'주 2회 수업 + 월 1회 CRAFT + 온라인 학습 프로그램',c:'#bfe9fb'}
   ],
+  /* 6단계 커리큘럼: 카드 사진은 images/curriculum/ (크게 보기용 1080px)와 images/curriculum/thumb/ (목록용 720px)에 있어요.
+     카드를 바꿀 때는 두 폴더에 같은 이름으로 넣고, 아래 levels 글도 같이 고쳐 주세요.
+     levels 글은 '단계별 교재 글로 보기'와 카드 사진 설명(검색·화면 읽기용)에 함께 쓰여요. */
+  curriculum:{
+    sub:'파닉스에서 원서 리딩까지, 아이 속도에 맞춰 6단계로 차근차근 올라가요.',
+    common:'모든 단계 공통: 매 수업 리딩 영상, 수업 사진 피드백, 액트 리딩(리딩로그) 연계',
+    levels:[
+      {n:1,t:'파닉스의 첫걸음',items:[['파닉스','파닉스몬스터 1 (3rd)','워크북 포함'],['리더스 · 원서','스콜라스틱 사이트워드 리더스 25권','파닉스몬스터 Unit 5~6쯤 시작'],['듣기 · 단어 · 활동','액트 리딩 시작','사이트워드 리더스와 함께 안내']]},
+      {n:2,t:'읽는 재미가 붙어요',items:[['파닉스','파닉스몬스터 2','워크북 포함'],['리더스 · 원서','사이트워드 리더스 남은 권','완료 후 엘리펀트 앤 피기로'],['이지링크','이지링크 스타터 2','스타터 1은 건너뛰고 시작'],['듣기 · 단어 · 활동','도서관 프로그램 시작','원하는 책을 읽고 리딩로그 작성']]},
+      {n:3,t:'문장으로 읽고 써요',items:[['파닉스','파닉스몬스터 3','워크북 포함'],['리더스 · 원서','엘리펀트 앤 피기 25권','월 1권, 최소 3주에 1권'],['이지링크','이지링크 스타터 3','중간에 이지링크 1 가능'],['라이팅','라이팅몬스터 1','기초 문법과 장문 읽기']]},
+      {n:4,t:'읽기가 단단해져요',items:[['파닉스','파닉스몬스터 4','워크북 포함'],['리더스 · 원서','엘리펀트 앤 피기','계속 이어서 읽어요'],['이지링크','이지링크 1','속도가 빠르면 이지링크 2도'],['라이팅','라이팅몬스터 1 → 2','파닉스몬스터 4 중간쯤 2로']]},
+      {n:5,t:'본격 리딩으로 넘어가요',items:[['파닉스','파닉스몬스터 ASAP (3rd)','파닉스몬스터 4 다음 단계'],['리더스 · 원서','브릭스 리딩 60-1','본격 리딩 시작, 엘리펀트 앤 피기도 계속'],['라이팅','라이팅몬스터 3','이어서 진행'],['듣기 · 단어 · 활동','리스닝멘터 조이 1','듣기 평가 연계']]},
+      {n:6,t:'원서를 스스로 읽어요',items:[['리더스 · 원서','브릭스 리딩 60-2 · 원서 읽기','60-1에 이어서, 원서는 스스로 계속 연습'],['라이팅','라이팅몬스터 3','계속 연계'],['듣기 · 단어 · 활동','alist 초등단어','기초 단어']]}
+    ],
+    next:'LEVEL 6을 마치면 스스로 읽는 힘을 바탕으로 영어 유치원이나 상위 학원 수업으로 이어갈 수 있어요. 우리 아이가 지금 몇 단계인지는 상담 후 1:1 무료 체험으로 확인해 보세요.',
+    /* 카드 순서대로. lv 가 있으면 사진 설명을 levels 에서 만들어요 */
+    cards:[
+      {f:'card-0',tab:'한눈에',t:'액트영 커리큘럼 한눈에 보기',alt:'액트영 커리큘럼 한눈에 보기. 5~10세 유치부·초등 1~3학년. 5·6세 파닉스반 주 1회 월 85,000원, 7~10세 파닉스반 주 2회 월 165,000원. 6단계 레벨 로드맵: 1 파닉스몬스터 1, 2 파닉스몬스터 2, 3 파닉스몬스터 3, 4 파닉스몬스터 4, 5 파닉스몬스터 ASAP, 6 브릭스 리딩 60-2. 매달 액트영데이, 방학마다 원서 100권 도전. 수업 시간 월~금 2:10부터 7:00까지, 50분 수업 10분 휴식.'},
+      {f:'card-1',tab:'Lv.1',lv:1},{f:'card-2',tab:'Lv.2',lv:2},{f:'card-3',tab:'Lv.3',lv:3},
+      {f:'card-4',tab:'Lv.4',lv:4},{f:'card-5',tab:'Lv.5',lv:5},{f:'card-6',tab:'Lv.6',lv:6},
+      {f:'card-7',tab:'졸업',t:'졸업, 그다음으로',alt:'졸업, 그다음으로. LEVEL 6 완성: 브릭스 리딩 60-2와 원서 읽기까지. 스스로 읽는 힘: 원서는 스스로 계속 연습하고 라이팅몬스터 3과 alist 초등단어로 쓰기와 단어 기초를 다져요. 영어 유치원·상위 학원으로 이어갈 수 있어요. 우리 아이는 지금 몇 단계일까요? 상담 후 1:1 무료 체험으로 확인해 보세요.'}
+    ]
+  },
   /* pic: day(고깔) · read(책 더미) · abc(블록) */
   programs:[
     {n:'액트영데이',a:'매월',bg:'#fff3a3',pic:'day',d:'한 달에 한 번, 핫도그 만들기, 야광 팔찌, 할로윈 의상 파티, 키링 만들기처럼 직접 해 보며 영어를 쓰는 날이에요.'},
@@ -442,6 +466,39 @@ footer .biz span{display:inline-block;margin-right:14px}
 [data-motion=off] .spot::after{animation:none}
 @media(prefers-reduced-motion:reduce){.spot::after{animation:none}}
 
+/* 6단계 커리큘럼 */
+.curri{--sec:var(--yel-t);background:var(--yel-t)}
+.cu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.cu-ctl{display:flex;align-items:center;gap:10px;font:20px Jua,sans-serif;font-variant-numeric:tabular-nums}
+.cu-ctl span{min-width:3.4em;text-align:center}
+.cb{width:48px;height:48px;border-radius:50%;border:3px solid #3b2416;background:#fff;color:#3b2416;font:30px/1 Jua,sans-serif;cursor:pointer;box-shadow:0 3px 0 #3b2416;display:grid;place-items:center;padding:0 0 4px;transition:transform .12s,box-shadow .12s}
+.cb:hover{transform:translateY(2px);box-shadow:0 1px 0 #3b2416}
+.cb:disabled{opacity:.35;cursor:default;transform:none;box-shadow:0 3px 0 #3b2416}
+.cu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cu-tabs button{font:17px Jua,sans-serif;color:#3b2416;background:#fff;border:3px solid #3b2416;border-radius:999px;padding:4px 14px;cursor:pointer;box-shadow:0 3px 0 #3b2416}
+.cu-tabs button[aria-current=true]{background:#ffd900}
+.cu-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;margin-top:18px;padding:4px 4px 14px;scrollbar-width:thin}
+.cu-rail>button{scroll-snap-align:start;display:block;width:100%;padding:0;aspect-ratio:4/5;border:3px solid #3b2416;border-radius:22px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 5px 0 var(--shadow);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.cu-rail>button:hover{transform:translateY(-4px)}
+.cu-rail img{width:100%;height:100%;display:block;object-fit:cover}
+.cu-tip{margin-top:4px}
+.cu-text{margin-top:22px;background:var(--card);border:3px solid #3b2416;border-radius:24px;box-shadow:0 5px 0 var(--shadow);padding:6px 20px}
+.cu-text summary{cursor:pointer;font:20px Jua,sans-serif;padding:10px 0}
+.cu-lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 14px}
+.cu-lv section{background:var(--yel-t);border-radius:18px;padding:14px 16px}
+.cu-lv h3{font-size:19px;margin-bottom:6px}
+.cu-lv h3 small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.cu-lv ul{margin:0;padding-left:18px;font-size:15px}
+.cu-lv li span{color:var(--soft)}
+.cu-com,.cu-next{font-size:15px;color:var(--soft);margin-bottom:12px}
+.cu-com{font-weight:700;color:var(--ink)}
+.cu-lb img{border-color:#ffd900;max-height:calc(100dvh - 120px)}
+.cb:focus-visible,.cu-tabs button:focus-visible,.cu-rail:focus-visible,.cu-rail>button:focus-visible,.cu-text summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media(max-width:1000px){.cu-rail{grid-auto-columns:calc((100% - 20px)/2)}.cu-lv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cu-rail{grid-auto-columns:84%;gap:12px;margin-inline:-4px}.cu-rail>button{border-radius:16px;border-width:2px}.cu-ctl{display:none}.cu-tabs button{font-size:15px;padding:3px 11px}.cu-lv{grid-template-columns:minmax(0,1fr)}}
+[data-motion=off] .cu-rail{scroll-behavior:auto}[data-motion=off] .cu-rail>button{transition:none}
+@media(prefers-reduced-motion:reduce){.cu-rail{scroll-behavior:auto}}
+
 /* responsive */
 @media(max-width:1000px){.blogs,.progs,.awards{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(2,minmax(0,1fr))}.track::before{display:none}.prog{flex-direction:row}.prog .pic{height:auto;width:130px;flex:none;border-bottom:0;border-right:3px solid #3b2416}}
 @media(max-width:900px){.hero .wrap,.vgrid,.core,.price,.rl{grid-template-columns:minmax(0,1fr)}.window{max-width:560px;width:100%;justify-self:center}}
@@ -602,6 +659,26 @@ footer .biz span{display:inline-block;margin-right:14px}
   <div class="progs" id="progs"></div>
 </div></section>
 
+<section class="band curri" id="curriculum">
+  <svg class="wv" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 240 0 480 40 720 20 S 1200 0 1440 20 V40 H0Z"/></svg>
+  <div class="wrap">
+    <div class="cu-head">
+      <div><h2>6단계 커리큘럼</h2><p class="sub" id="cuSub"></p></div>
+      <div class="cu-ctl"><button type="button" class="cb" id="cuPrev" aria-label="이전 카드">‹</button><span id="cuNum" aria-live="polite">1 / 8</span><button type="button" class="cb" id="cuNext" aria-label="다음 카드">›</button></div>
+    </div>
+    <div class="cu-tabs" id="cuTabs" role="group" aria-label="카드 바로 가기"></div>
+    <div class="cu-rail" id="cuRail" tabindex="0" role="region" aria-label="커리큘럼 카드. 옆으로 넘겨 보세요."></div>
+    <p class="note cu-tip">카드를 누르면 크게 볼 수 있어요.</p>
+    <details class="cu-text"><summary>단계별 교재 글로 보기</summary><div class="cu-lv" id="cuText"></div><p class="cu-com" id="cuCom"></p><p class="cu-next" id="cuNextTxt"></p></details>
+  </div>
+</section>
+<dialog class="lb cu-lb" id="cuLb" aria-label="커리큘럼 카드 크게 보기">
+  <figure><img id="cuLbImg" alt=""><figcaption><small id="cuLbN"></small></figcaption></figure>
+  <button type="button" class="lx" id="cuLbX" aria-label="닫기">×</button>
+  <button type="button" class="nb prev" id="cuLbP" aria-label="이전 카드">‹</button>
+  <button type="button" class="nb next" id="cuLbN2" aria-label="다음 카드">›</button>
+</dialog>
+
 <section class="band news" id="news">
   <svg class="wv" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 240 40 480 0 720 20 S 1200 40 1440 20 V40 H0Z"/></svg>
   <div class="wrap">
@@ -752,6 +829,50 @@ if(document.documentElement.dataset.motion!=='off'){
       document.body.appendChild(el);const x=e.clientX,y=e.clientY;
       el.animate([{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:1},{transform:`translate(${x+Math.cos(a)*r}px,${y+Math.sin(a)*r}px) scale(1) rotate(120deg)`,opacity:0}],{duration:550,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>el.remove();setTimeout(()=>el.remove(),900)}
   },{passive:true});
+}
+</script>
+<script>
+/* 6단계 커리큘럼: 카드 넘겨 보기, 바로 가기, 크게 보기, 글로 보기 */
+{
+const C=SITE.curriculum,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lvOf=n=>C.levels.find(l=>l.n===n);
+const title=c=>c.lv?`LEVEL ${c.lv} ${lvOf(c.lv).t}`:c.t;
+const alt=c=>{if(!c.lv)return c.alt;const l=lvOf(c.lv);return `LEVEL ${l.n} ${l.t}. `+l.items.map(i=>`${i[0]}: ${i[1]} (${i[2]})`).join('. ')+'.'};
+const cards=C.cards,rail=$('cuRail');
+$('cuSub').textContent=C.sub;
+rail.innerHTML=cards.map((c,i)=>`<button type="button" data-i="${i}" aria-label="${esc(title(c))} 크게 보기"><img src="images/curriculum/thumb/${c.f}.webp" alt="${esc(alt(c))}" width="720" height="900"${i>1?' loading="lazy"':''} decoding="async"></button>`).join('');
+$('cuTabs').innerHTML=cards.map((c,i)=>`<button type="button" data-i="${i}" aria-current="${i===0}">${esc(c.tab)}</button>`).join('');
+$('cuText').innerHTML=C.levels.map(l=>`<section><h3>LEVEL ${l.n}<small>${esc(l.t)}</small></h3><ul>${l.items.map(i=>`<li><b>${esc(i[1])}</b> <span>${esc(i[0])} · ${esc(i[2])}</span></li>`).join('')}</ul></section>`).join('');
+$('cuCom').textContent=C.common;$('cuNextTxt').textContent=C.next;
+
+/* 넘겨 보기: 맨 왼쪽 카드 기준으로 번호와 바로 가기를 맞춰요 */
+const step=()=>{const b=rail.children;return b.length>1?b[1].offsetLeft-b[0].offsetLeft:rail.clientWidth};
+const at=()=>Math.round(rail.scrollLeft/(step()||1));
+const go=i=>rail.scrollTo({left:Math.max(0,Math.min(cards.length-1,i))*step()});
+function sync(){const i=Math.min(cards.length-1,at()),shown=Math.max(1,Math.round(rail.clientWidth/(step()||rail.clientWidth||1)));
+  $('cuNum').textContent=shown>1?`${i+1}~${Math.min(cards.length,i+shown)} / ${cards.length}`:`${i+1} / ${cards.length}`;
+  $('cuTabs').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $('cuPrev').disabled=i<=0;$('cuNext').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4}
+let t;rail.addEventListener('scroll',()=>{cancelAnimationFrame(t);t=requestAnimationFrame(sync)},{passive:true});
+addEventListener('resize',sync);
+$('cuPrev').onclick=()=>go(at()-1);$('cuNext').onclick=()=>go(at()+1);
+$('cuTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowLeft'){e.preventDefault();go(at()-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(at()+1)}});
+sync();
+
+/* 크게 보기: 카드 8장을 차례로 넘겨 봐요. 휴대폰에서는 옆으로 밀어도 넘어가요 */
+const lb=$('cuLb');let cur=0;
+function show(i){cur=(i+cards.length)%cards.length;const c=cards[cur];
+  $('cuLbImg').src=`images/curriculum/${c.f}.webp`;$('cuLbImg').alt=alt(c);$('cuLbN').textContent=`${title(c)} · ${cur+1} / ${cards.length}`}
+function openCu(i){show(i);if(lb.showModal){if(!lb.open)lb.showModal()}else lb.setAttribute('open','');$('cuLbX').focus()}
+function closeCu(){if(lb.close)lb.close();else lb.removeAttribute('open');go(cur)}
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openCu(+b.dataset.i)});
+$('cuLbX').onclick=closeCu;$('cuLbP').onclick=()=>show(cur-1);$('cuLbN2').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')closeCu()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);else if(e.key==='ArrowRight')show(cur+1);else if(e.key==='Escape'&&!lb.close)closeCu()});
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1))});
 }
 </script>
 <!-- 네이버 애널리틱스 -->
