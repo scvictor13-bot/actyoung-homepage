@@ -113,7 +113,7 @@ const SITE={
     photos:[
       {f:'ext-1',cat:'ext',w:1600,h:1200,t:'아치형 창문 외관',c:'노란 벽면과 아치형 창문이 반겨주는 액트영 입구'},
       {f:'arch-cat',cat:'ext',w:1200,h:1600,t:'고양이 아치 창문',c:'따뜻한 조명 아래 귀여운 ACT ENGLISH 고양이 창문'},
-      {f:'plaque',cat:'ext',w:1200,h:1600,t:'입구 우드 현판',c:'액트영 영어교습소 우드 현판'},
+      {f:'plaque',cat:'ext',w:1200,h:1600,t:'입구 현장',c:'액트영 영어교습소 우드 현판'},
       {f:'banner',cat:'ext',w:1200,h:1600,t:'홍보 배너',c:'영어가 즐거워지면, 아이의 미래가 자신감으로 빛납니다'},
       {f:'ext-2',cat:'ext',w:1200,h:1600,t:'외관 전경',c:'복도에서 바라본 액트영 영어교습소 전경'},
       {f:'class-1',cat:'class',w:1600,h:959,t:'교실 & 스마트보드',c:'대형 스마트보드, 조절식 책상, 원서 책장이 어우러진 교실'},
@@ -206,6 +206,7 @@ const SITE={
     {q:'11~12월',when:'겨울 준비',t:'겨울방학 100권',c:'#0aa0e0',plans:['2027 새 키트와 커리큘럼, 시간표 준비']}
   ],
   /* 소식: 최신 글을 맨 위에. c 는 newsColors 의 분류, road 는 로드맵 칸 이름, rt 는 로드맵에 보일 짧은 제목 */
+  newsShow:8, /* 소식 칸에 처음 보일 글 수. 나머지는 '지난 소식 더 보기'로 펼쳐요 (로드맵은 전체 글을 그대로 써요) */
   newsColors:{'공지':'#bfe9fb','뉴스':'#dcf0b4','액트영데이':'#ffd0c2','방학':'#fff3a3','모집':'#ffc8e0','수업':'#e3d6ff'},
   news:[
     {d:'2026.12.10',c:'수업',t:'Writing Monster 1 수료식: 12개의 이야기로 완성한 나만의 영어책',road:'11~12월',rt:'Writing Monster 1 수료식'},
@@ -290,6 +291,8 @@ p{margin:0}
 .brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:14px;border:2px solid var(--line)}
 .menu{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:2px}
 .menu a{flex:none;text-decoration:none;padding:7px 14px;border-radius:999px;font:17px Jua,sans-serif;border:2px solid transparent}
+/* Jua 글꼴에는 가운뎃점(·)이 없어 다른 글꼴로 그려지며 줄 높이가 달라져요. 점의 줄 높이를 0으로 둬서 메뉴 높이를 맞춰요 */
+.sep{font-family:"Noto Sans KR",sans-serif;line-height:0}
 .menu a:nth-child(4n+1):hover{background:var(--yel-t);border-color:var(--yel)}
 .menu a:nth-child(4n+2):hover{background:var(--sky-t);border-color:var(--sky)}
 .menu a:nth-child(4n+3):hover{background:var(--leaf-t);border-color:var(--leaf)}
@@ -371,7 +374,9 @@ p{margin:0}
 .news{--sec:var(--leaf-t);background:var(--leaf-t)}
 .paper{margin-top:26px;background:var(--card);border-radius:24px;border:3px solid #3b2416;box-shadow:0 6px 0 var(--shadow);padding:18px 18px 18px clamp(40px,6vw,72px);position:relative;background-image:linear-gradient(90deg,transparent calc(clamp(40px,6vw,72px) - 14px),#ff9f8a calc(clamp(40px,6vw,72px) - 14px) calc(clamp(40px,6vw,72px) - 11px),transparent 0)}
 .item{display:grid;grid-template-columns:7em 7em minmax(0,1fr);gap:14px;padding:12px 4px;border-bottom:2px dashed var(--sky);border-bottom:2px dashed color-mix(in srgb,var(--sky) 40%,transparent);align-items:baseline}
-.item:last-child{border-bottom:0}
+.item:last-child,.item:has(+.item[hidden]){border-bottom:0}
+.item[hidden]{display:none}
+.news .more{margin-top:16px;min-height:44px;font-size:17px}
 .item time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
 .item .cat{justify-self:start;font:15px Jua,sans-serif;padding:1px 10px;border-radius:999px;color:#3b2416}
 .item b{font-weight:500}
@@ -736,8 +741,9 @@ footer .biz span{display:inline-block;margin-right:14px}
 <section class="band news" id="news">
   <svg class="wv" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 240 40 480 0 720 20 S 1200 40 1440 20 V40 H0Z"/></svg>
   <div class="wrap">
-    <h2>2026년 소식</h2>
+    <h2>새로운 소식</h2>
     <div class="paper" id="list"></div>
+    <button type="button" class="btn more" id="newsMore" hidden>지난 소식 더 보기</button>
     <p class="note" style="margin-top:14px">출처: 액트영 블로그(gilza777)와 인스타그램 2026년 글.</p>
     <h3 class="ph">언론에 소개된 액트영</h3>
     <div class="press" id="press"></div>
@@ -799,8 +805,9 @@ const put=(id,list,fn)=>{$(id).innerHTML=list.map(fn).join('')};
 const ext=u=>`href="${esc(u)}" target="_blank" rel="noopener"`;
 
 /* 메뉴와 맨 아래 메뉴 */
-put('menu',S.nav,n=>`<a href="#${n.id}">${esc(n.label)}</a>`);
-put('fnav',S.nav.filter(n=>n.footer),n=>`<a href="#${n.id}">${esc(n.short||n.label)}</a>`);
+const dot=t=>esc(t).replace(/·/g,'<span class="sep">·</span>');
+put('menu',S.nav,n=>`<a href="#${n.id}">${dot(n.label)}</a>`);
+put('fnav',S.nav.filter(n=>n.footer),n=>`<a href="#${n.id}">${dot(n.short||n.label)}</a>`);
 
 /* 첫 화면 */
 put('ages',S.ageChips,a=>`<span>${esc(a)}</span>`);
@@ -835,7 +842,10 @@ const pics={
 put('progs',S.programs,p=>`<div class="prog"><div class="pic" style="background:${esc(p.bg)}">${pics[p.pic]||''}</div><div class="tx"><span class="age">${esc(p.a)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div></div>`);
 
 /* 소식과 언론 */
-put('list',S.news,x=>`<div class="item"><time>${esc(x.d)}</time><span class="cat" style="background:${S.newsColors[x.c]||'#eee'}">${esc(x.c)}</span><b>${esc(x.t)}</b></div>`);
+put('list',S.news,(x,i)=>`<div class="item"${i>=S.newsShow?' hidden':''}><time>${esc(x.d)}</time><span class="cat" style="background:${S.newsColors[x.c]||'#eee'}">${esc(x.c)}</span><b>${esc(x.t)}</b></div>`);
+{const b=$('newsMore'),rest=S.news.length-S.newsShow;
+ if(rest>0){b.hidden=false;b.textContent=`지난 소식 ${rest}개 더 보기`;
+  b.addEventListener('click',()=>{document.querySelectorAll('#list .item[hidden]').forEach(e=>e.hidden=false);b.hidden=true});}}
 put('press',S.press,x=>`<a class="pr" ${ext(x.u)}><small>${esc(x.d)} · ${esc(x.m)}</small><b>${esc(x.t)}</b><span>${esc(x.x)}</span></a>`);
 
 /* 채널: 소식 채널 카드와 상담 문의 링크를 같은 목록에서 */
