@@ -89,6 +89,10 @@ const SITE={
   amenities:'무료 주차 · 승강기 · 내부 화장실 · 간편결제',
   mapUrl:'https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EA%B2%BD%EC%88%98%EB%8C%80%EB%A1%9C%20563',
   talkUrl:'https://talk.naver.com/ct/w4vrmq',
+  /* 상담 신청 폼: 보내면 원장님 텔레그램으로 바로 알림이 가요 */
+  consultUrl:'https://actyoung-bot.scvictory.workers.dev/consult',
+  consultAges:['5세','6세','7세','8세','9세','10세','그 외'],
+  consultTimes:['아무 때나','오후 1~3시','오후 3~5시','오후 5~8시','주말·저녁 문자로'],
   channels:[
     {name:'당근 · 액트영 영어교습소',sub:'당근 동네 프로필',label:'당근 액트영 영어교습소',url:'https://www.daangn.com/kr/local-profile/kp1yp4n43ozk/',bg:'#ffd9b8',icon:'pin'},
     {name:'네이버 블로그 · 액트영 GINA',sub:'영어로 아이를 웃게 합니다',label:'블로그 영어로 아이를 웃게 합니다 | 액트영 GINA',url:'https://m.blog.naver.com/gilza777',bg:'#dcf0b4',icon:'book'},
@@ -377,6 +381,22 @@ p{margin:0}
 .talk p{color:#6e5646;margin:0}
 .talk small{color:#6e5646}
 .talkbtn{background:#03c75a;color:#fff}
+.cform{justify-items:stretch;gap:14px}
+.cform label{display:grid;gap:6px;font:17px Jua,sans-serif;color:#3b2416}
+.cform em{font:12px "Noto Sans KR",sans-serif;font-style:normal;color:#c0442a;margin-left:4px}
+.cform input,.cform select,.cform textarea{font:16px "Noto Sans KR",sans-serif;color:#3b2416;background:#fff;border:2px solid #3b2416;border-radius:12px;padding:10px 12px;width:100%;box-sizing:border-box}
+.cform textarea{resize:vertical;min-height:80px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:3px solid var(--sky);outline-offset:1px}
+.cform .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform .agree{display:flex;gap:8px;align-items:flex-start;font:14px/1.5 "Noto Sans KR",sans-serif;color:#6e5646}
+.cform .agree input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#ff7a59}
+.cform .btn{justify-content:center}
+.cform .btn[disabled]{opacity:.6;cursor:wait}
+.cform .cmsg{min-height:1.4em;font-weight:500}
+.cform .cmsg.ok{color:#2f7a3a}.cform .cmsg.err{color:#c0442a}
+.cform .alt{font-size:14px}.cform .alt a{color:#3b2416}
+@media(max-width:480px){.cform .row2{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--yel);color:#3b2416;padding:26px max(5vw,16px);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 footer .fnav{display:flex;gap:16px;flex-wrap:wrap}
@@ -641,18 +661,32 @@ footer .biz span{display:inline-block;margin-right:14px}
   <div class="wrap board">
     <div>
       <h2>상담 문의</h2>
-      <p>수업, 레벨, 프로그램이 궁금하시면 편하게 물어봐 주세요. 상담은 네이버 톡톡이나 전화(<span class="js-phone"></span>)로 받고 있어요.</p>
+      <p>수업, 레벨, 프로그램이 궁금하시면 편하게 물어봐 주세요. 상담 신청을 남겨 주시면 GINA 선생님이 직접 연락드려요. 네이버 톡톡이나 전화(<span class="js-phone"></span>)도 편하게 이용하세요.</p>
       <p class="gift"><b>첫 방문 혜택</b> 상담 후 1:1 무료 체험 수업과 선물을 드려요.</p>
       <div class="links" id="links"></div>
       <div class="chalk" aria-hidden="true"><i style="background:#fffdf5"></i><i style="background:#ffe500"></i><i style="background:#ff9f8a"></i><i style="background:#9fdcf7"></i></div>
     </div>
-    <div class="talk">
-      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><path d="M10 14h44a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H28l-12 10v-10h-6a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#03c75a" stroke="#3b2416" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="30" r="3.5" fill="#fff"/><circle cx="32" cy="30" r="3.5" fill="#fff"/><circle cx="42" cy="30" r="3.5" fill="#fff"/></svg>
-      <h3>네이버 톡톡으로 바로 상담하세요</h3>
-      <p>아이 나이, 영어 경험, 궁금한 점을 톡톡으로 보내 주시면 GINA 선생님이 직접 답해 드려요.</p>
-      <a class="btn talkbtn js-talk" target="_blank" rel="noopener">네이버 톡톡 상담하기</a>
-      <small id="talkText"></small>
-    </div>
+    <form class="talk cform" id="cform" novalidate>
+      <h3>상담 신청</h3>
+      <p>연락처만 남겨 주시면 GINA 선생님이 직접 전화나 문자 드려요.</p>
+      <label><span>아이 나이 <em>필수</em></span>
+        <select name="age" required><option value="">골라 주세요</option></select></label>
+      <label><span>연락처 <em>필수</em></span>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="30" required></label>
+      <div class="row2">
+        <label>보호자 성함
+          <input name="name" autocomplete="name" maxlength="30" placeholder="예) 김OO 어머니"></label>
+        <label>연락 받기 편한 시간
+          <select name="time"></select></label>
+      </div>
+      <label>궁금한 점
+        <textarea name="message" rows="3" maxlength="500" placeholder="영어 경험, 궁금한 수업 등을 적어 주세요"></textarea></label>
+      <label class="hp" aria-hidden="true">홈페이지 <input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="agree"><input type="checkbox" name="agree" required> 상담 연락을 위해 연락처 등을 받는 것에 동의해요. <small>(상담 후 지워요)</small></label>
+      <button class="btn main" type="submit">상담 신청 보내기</button>
+      <p class="cmsg" id="cmsg" role="status" aria-live="polite"></p>
+      <p class="alt">바로 묻고 싶다면 <a class="js-talk" target="_blank" rel="noopener">네이버 톡톡</a> · <a class="js-tel"></a></p>
+    </form>
   </div>
 </section>
 
@@ -730,7 +764,29 @@ const B=S.biz;
 $('biz').innerHTML=[['상호',B.name],['대표자',B.owner],['사업자등록번호',B.regNo],['주소',B.address],['전화',S.phone]].map(([k,v])=>`<span>${k} ${esc(v)}</span>`).join('');
 document.querySelectorAll('.js-talk').forEach(a=>a.href=S.talkUrl);
 document.querySelectorAll('.js-phone').forEach(e=>e.textContent=S.phone);
-$('talkText').textContent=S.talkUrl.replace(/^https?:\/\//,'');
+/* 상담 신청 폼 */
+{
+const f=$('cform'),m=$('cmsg'),b=f.querySelector('button');
+const F=f.elements;
+F.age.innerHTML+=S.consultAges.map(a=>`<option>${esc(a)}</option>`).join('');
+F.time.innerHTML=S.consultTimes.map(a=>`<option>${esc(a)}</option>`).join('');
+f.querySelectorAll('.js-tel').forEach(a=>{a.href='tel:'+S.phone.replace(/\D/g,'');a.textContent='전화 '+S.phone});
+const say=(t,c)=>{m.textContent=t;m.className='cmsg '+c};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!F.age.value){say('아이 나이를 골라 주세요.','err');F.age.focus();return}
+  if(F.phone.value.replace(/\D/g,'').length<9){say('연락처를 다시 확인해 주세요.','err');F.phone.focus();return}
+  if(!F.agree.checked){say('개인정보 수집 동의에 체크해 주세요.','err');F.agree.focus();return}
+  b.disabled=true;say('보내는 중이에요…','');
+  try{
+    const r=await fetch(S.consultUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({age:F.age.value,phone:F.phone.value,name:F.name.value,time:F.time.value,message:F.message.value,website:F.website.value})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'전송 실패');
+    f.reset();say('상담 신청이 접수됐어요! 곧 연락드릴게요.','ok');
+  }catch(err){say(err.message+'. 잠시 후 다시 시도하시거나 톡톡·전화로 문의해 주세요.','err')}
+  b.disabled=false;
+});
+}
 }
 
 /* 움직임 효과 (data-motion="off" 이면 모두 꺼져요) */
